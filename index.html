@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111813" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Meal Prep" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Recipe Grocery List</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Kitchen prep</p>
+          <h1>Recipe Grocery List</h1>
+        </div>
+        <button class="secondary-button" id="resetButton" type="button">Reset checks</button>
+      </header>
+
+      <section class="layout" aria-label="Recipe grocery checklist">
+        <section class="grocery-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Choose a Recipe</h2>
+              <p id="summaryText">Pick a recipe to see its ingredients.</p>
+            </div>
+            <div class="picker-controls">
+              <div class="tag-filters" id="tagFilters" aria-label="Recipe filters"></div>
+              <label class="select-wrap" for="recipeSelect">
+                <span>Recipe</span>
+                <select id="recipeSelect"></select>
+              </label>
+            </div>
+          </div>
+
+          <div class="list-heading">
+            <div>
+              <h2 id="recipeTitle">Grocery List</h2>
+              <p id="recipeMeta"></p>
+            </div>
+            <div class="progress-wrap" aria-label="Checked ingredient progress">
+              <span id="progressText">0%</span>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grocery-groups" id="groceryGroups"></div>
+
+          <section class="instructions-panel" aria-labelledby="instructionsTitle">
+            <div class="instructions-heading">
+              <h2 id="instructionsTitle">Recipe Instructions</h2>
+              <p>Prep once, portion cleanly, reheat easily.</p>
+            </div>
+            <ol class="instructions-list" id="instructionsList"></ol>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
